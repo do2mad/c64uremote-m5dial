@@ -52,7 +52,7 @@ Taste in den Download-Modus bringen, flashen, danach einmal Reset.
 | Einstellung | Wert | Warum |
 |---|---|---|
 | `board` | `m5stack-stamps3` | Der M5Dial ist ein StampS3 (ESP32-S3, **kein PSRAM**) |
-| `board_build.partitions` | `huge_app.csv` | WiFi + SD + RFID passen nicht in die Standardtabelle |
+| `board_build.partitions` | `min_spiffs.csv` | Zwei Programmplätze zu 1,875 MB für das Firmware-Update aus dem Internet |
 | `M5Dial` | `^1.0.2` | bringt Display, Touch, Drehgeber **und** den RFID-Treiber mit |
 | `ArduinoJson` | `^6.21.5` | Version 7 wäre API-inkompatibel |
 
@@ -291,6 +291,16 @@ Verbinden selbst. Ist der c64u aus, wird POWER zu **WECKEN** und fragt
 „c64u wecken?“ – nach JA wird der Weckruf 30 s lang wiederholt, bis der c64u
 antwortet. Einzelheiten stehen im Benutzerhandbuch, Kapitel *c64u wecken*.
 
+### Kernal, Konfiguration und Firmware-Update (seit v1.7.0)
+
+- **Kernal**: Kernal-ROM des c64u wählen – dauerhaft gespeichert, danach Neustart.
+  Karte `CMD:KERNAL=<Datei>`.
+- **Config**: ganze Einstellung als `.cfg` (Format des c64u) speichern oder laden,
+  über den FTP-Dienst des c64u. Standardordner `/Flash/config`, Network/Ethernet/WiFi
+  bleiben immer außen vor. Karte `CMD:CFG=<Datei>`.
+- **Settings → Firmware-Update**: holt signierte Firmware von 1mhz.de. Einmalig muss
+  1.7.0 per Webflash/USB aufgespielt werden (neue Speicheraufteilung).
+
 ## 4. Bedienung
 
 | Eingabe | Wirkung |
@@ -324,7 +334,7 @@ Eingabe kehrt das Gerät automatisch dorthin zurück.
 ### Ring-Menü
 
 `c64u Power Off` · `Reset` · `Reboot` · `Ultimate Menu` · `CPU Speed` ·
-`RFID / NFC` · `SD-Karte` · `Joystick Swap` · `Status` · `Settings`
+`Kernal` · `Config` · `RFID / NFC` · `SD-Karte` · `Joystick Swap` · `Status` · `Settings`
 
 `Joystick Swap` tauscht die Joystickports im c64u (Config *U64 Specific
 Settings → Joystick Swapper*, Werte *Normal* / *Swapped* und je nach Firmware

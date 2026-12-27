@@ -112,7 +112,7 @@ return to the home screen first.
 
 # The menu
 
-Ten icons sit in a circle with the logo in the middle. The selected icon is
+Twelve icons sit in a circle with the logo in the middle. The selected icon is
 larger and brightly outlined; its name appears briefly above the logo.
 
 | Icon | What it does |
@@ -122,6 +122,8 @@ larger and brightly outlined; its name appears briefly above the logo.
 | **Reboot** | Restarts the C64 completely |
 | **Ultimate Menu** | Opens or closes the Ultimate menu on the C64 |
 | **CPU Speed** | View and change the CPU speed |
+| **Kernal** | Switch the C64 Kernal ROM (e.g. JiffyDOS, DolphinDOS) |
+| **Config** | Save or load the c64u configuration |
 | **RFID / NFC** | Present a tag and launch the stored game |
 | **SD card** | Pick a game straight from the SD card and launch it |
 | **Joystick Swap** | Swaps the joystick ports on the C64 (Normal ↔ Swapped) |
@@ -158,6 +160,63 @@ depending on the firmware – the keyboard then drives that port.
 The Ultimate firmware has no dedicated remote command for this. The M5Dial sets
 the *Joystick Swapper* item in the C64 configuration, exactly like the CPU speed.
 The state therefore survives until it is changed again, a reset included.
+
+# Switching the Kernal
+
+The **Kernal** menu lists every Kernal ROM on your c64u – the M5Dial reads the list
+straight from the device. The active Kernal is shown at the top.
+
+Turn the ring to pick one and press. The M5Dial sets it, **saves it to the c64u's
+flash** and restarts the C64. The new Kernal therefore stays active after power-off.
+If it is already active, only *KERNAL IS ACTIVE* appears.
+
+Copy new Kernal ROMs to the c64u as usual (folder `/Flash/roms`) and they show up in
+the M5Dial as well.
+
+# Saving and loading the configuration
+
+**Config** saves the complete c64u configuration to a file or loads a saved one
+back – for example one configuration per game or demo.
+
+The files live **on the c64u** in its own format (`.cfg`), like *Save to file* in
+the c64u menu. You can therefore also load and rename them in the c64u menu, and the
+M5Dial loads files you saved on the c64u.
+
+Requirement: on the c64u, the **FTP File Service** under *Network Settings* is
+enabled (factory default). The M5Dial reads and writes the files through it.
+
+## Saving
+
+1. Choose **Config → Save**.
+2. Question *save in /Flash/config?* – **Yes** (default) saves there right away.
+3. **No, choose directory** shows the folders of the c64u. Pressing opens a folder,
+   *.. back* goes up one level, **[ save here ]** stores the file in the open folder.
+
+The file name is made of the active Kernal plus date and time, e.g.
+`C64DolphinDos26_261227-1405.cfg` (year, month, day – hour, minute). If the name
+would be longer than 31 characters, only the date is used. If the name already
+exists, `-2` is appended. The M5Dial gets the time from the internet.
+
+## Loading
+
+1. Choose **Config → Load**.
+2. Question *load from /Flash/config?* – **Yes** shows the files there, **No** lets
+   you look in another folder.
+3. Pick a file.
+4. Question *back up current config first?* – default **No**. With **Yes** the
+   current configuration is written to `current_<date>.cfg` in the same folder first.
+
+The M5Dial then sets all values, **saves them to the c64u's flash** and restarts the
+C64. The loaded configuration therefore stays after power-off.
+
+## Good to know
+
+- The **Network**, **Ethernet** and **WiFi** sections are always left out when
+  saving and loading, so a configuration can never change the c64u in a way that
+  locks the M5Dial out.
+- A file may contain only part of the settings, e.g. just the Kernal – then only
+  that part changes.
+- A card does it without asking, see *Command cards*.
 
 # Launching games from a tag
 
@@ -236,13 +295,16 @@ Present it and the command runs immediately, with no menu and no SD card needed.
 | **CPU x MHz** | Sets the CPU to the value stored on the card |
 | **Swap Joystick** | Swaps the joystick ports (Normal ↔ Swapped) |
 | **Joystick Normal / Swapped / WASD P1 / WASD P2** | Sets the port mapping to that fixed value |
+| **Kernal …** | Switches the Kernal permanently and restarts the C64 |
+| **Config …** | Loads a configuration from the c64u permanently and restarts |
 
 ## Creating a command card
 
 1. Choose **NFC-Cmd** in the settings.
 2. Pick the command from the list. After the fixed entries come the joystick
    mappings and then all CPU steps your C64 offers, so a "CPU 10 MHz" card is
-   a single click. *JOY* or *CPU* on the right tells the two blocks apart.
+   a single click. *JOY* or *CPU* on the right tells the blocks apart. After them come the
+   Kernal ROMs (*KRN*) and the files from `/Flash/config` (*CFG*).
 3. Present the card; *KARTE OK* means written and verified.
 
 ## PowerOff with prompt
@@ -283,6 +345,8 @@ CMD:JOY             toggle the joystick ports
 CMD:JOY=SWAPPED     set the ports fixed; also NORMAL, WASD1, WASD2
 CMD:DIRECT=192.168.4  switch direct mode on with this network
 CMD:DIRECT=OFF      direct mode off, back to the stored WiFi
+CMD:KERNAL=JiffyDOS_C64.bin   switch the Kernal (permanent, reboot)
+CMD:CFG=JiffyDos601.cfg      load a configuration (permanent, reboot)
 ```
 
 Case does not matter. The M5Dial and M5Stack Core editions understand the same
@@ -593,6 +657,33 @@ logged in to the direct network.
 - The MAC can also be set in `wifi.txt`: `mac = 00:11:22:33:44:55`.
 - While the c64u is running, POWER stays the normal power-off with confirmation.
 
+# Firmware update from the internet
+
+From version 1.7.0 on, the M5Dial fetches new firmware itself – no computer needed.
+
+1. Choose **Settings → Firmware update**. The installed version is shown on the right.
+2. The M5Dial asks 1mhz.de. It shows *up to date* or the new version and its size.
+3. **Press** to install it. A bar shows the progress, then the M5Dial restarts.
+   Settings and WiFi data are kept.
+
+The update works on the home network only, not in direct mode (no internet there).
+
+**Automatic check:** with *Settings → Update check* set to *On* (factory default), the
+M5Dial looks by itself **once a day** – in the background, shortly after it has
+connected and is on the home screen. If there is a new version, *UPDATE v…* appears
+briefly and *Firmware update* shows *new …*. It never installs by itself, only after
+you confirm it in the menu.
+
+**Security:** every firmware is digitally signed. The M5Dial checks the signature and
+the checksum and installs only firmware that comes from the project and was built for
+exactly this device and language. If the download breaks off, the current firmware
+stays untouched.
+
+**Needed once:** the update requires a new layout of the M5Dial's memory. Coming from
+a version before 1.7.0, install 1.7.0 **once** through the webflash page (see
+*Flashing the firmware*). When asked whether to erase the device, choose *not to
+erase* and your settings are kept. All later updates then go through the menu.
+
 # Settings at a glance
 
 Every setting is saved immediately and survives a restart.
@@ -610,6 +701,8 @@ Every setting is saved immediately and survives a restart.
 | **NFC-Cmd PowOff** | Default prompt time for a PowerOff command card: 3, 5, 8, 15 s |
 | **WiFi** | Wi-Fi setup submenu (see the *Setting up Wi-Fi* chapter) |
 | **M5Dial Power Off** | Switches the M5Dial itself off - press twice (see the *Battery operation and switching off* chapter) |
+| **Firmware update** | Looks for new firmware on the internet and installs it (see the *Firmware update from the internet* chapter) |
+| **Update check** | *On* = look once a day in the background and report (factory default), *Off* = manual only |
 
 ## Operation
 

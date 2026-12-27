@@ -2,6 +2,70 @@
 
 C64uRemote für den **M5Dial**. Neueste Version zuerst.
 
+## v1.7.0 – 2026-12-27
+
+### Deutsch
+
+**Neu: Kernal wechseln.** Neuer Menüpunkt *Kernal* im Ring: Liste aller
+Kernal-ROMs auf dem c64u, Wahl wird im Flash des c64u gespeichert (bleibt nach dem
+Ausschalten), danach Neustart. Befehlskarte `CMD:KERNAL=<Datei>`.
+
+**Neu: Konfiguration speichern und laden.** Neuer Menüpunkt *Config*:
+
+- Speichert die ganze Einstellung des c64u als `.cfg` im Format des c64u – die
+  Datei lässt sich auch im Menü des c64u laden und umbenennen, und umgekehrt.
+- Speicherort wird jedes Mal erfragt: *in /Flash/config speichern?* (Vorwahl Ja),
+  bei Nein Verzeichnis wählen.
+- Name aus Kernal und Datum, z. B. `C64DolphinDos26_261227-1405.cfg`, bei mehr als
+  31 Zeichen nur das Datum.
+- Laden ist dauerhaft (im Flash des c64u) mit Neustart; vorher auf Wunsch Backup als
+  `aktuell_<Datum>.cfg` (Vorwahl Nein).
+- Network, Ethernet und WiFi werden nie gespeichert oder geladen.
+- Befehlskarte `CMD:CFG=<Datei>`; unter *NFC-Cmd* stehen die Dateien aus
+  `/Flash/config` zur Auswahl.
+- Benötigt den FTP-Dienst des c64u (*Network Settings > FTP File Service*).
+
+**Neu: Firmware-Update aus dem Internet.** *Settings → Firmware-Update* sucht auf
+1mhz.de nach neuer Firmware und spielt sie auf. Jede Firmware ist signiert
+(ECDSA P-256) und wird mit Prüfsumme geprüft; aufgespielt wird nur Firmware für
+genau dieses Gerät und diese Sprache. Einmal am Tag sieht der M5Dial im Hintergrund
+selbst nach und meldet eine neue Version (*Settings → Update-Suche*, ab Werk an);
+aufgespielt wird nur nach Bestätigung.
+
+**Wichtig:** Die Speicheraufteilung hat sich geändert (zwei Programmplätze). Version
+1.7.0 muss deshalb **einmal** per USB/Webflash aufgespielt werden – „nicht löschen“
+wählen, dann bleiben die Einstellungen erhalten. Danach gehen Updates über das Menü.
+
+### English
+
+**New: switch the Kernal.** New *Kernal* entry in the ring: list of all Kernal ROMs
+on the c64u; the choice is saved to the c64u's flash (stays after power-off),
+followed by a restart. Command card `CMD:KERNAL=<file>`.
+
+**New: save and load the configuration.** New *Config* entry:
+
+- Saves the complete c64u configuration as `.cfg` in the c64u's own format – the
+  file can also be loaded and renamed in the c64u menu, and vice versa.
+- The location is asked every time: *save in /Flash/config?* (default yes), with
+  no you choose a directory.
+- Name made of Kernal and date, e.g. `C64DolphinDos26_261227-1405.cfg`, the date
+  only if longer than 31 characters.
+- Loading is permanent (c64u flash) with a restart; optionally a backup as
+  `current_<date>.cfg` first (default no).
+- Network, Ethernet and WiFi are never saved or loaded.
+- Command card `CMD:CFG=<file>`; *NFC-Cmd* offers the files from `/Flash/config`.
+- Needs the c64u's FTP service (*Network Settings > FTP File Service*).
+
+**New: firmware update from the internet.** *Settings → Firmware update* looks for
+new firmware on 1mhz.de and installs it. Every firmware is signed (ECDSA P-256) and
+checked against its checksum; only firmware for exactly this device and language is
+installed. Once a day the M5Dial looks by itself in the background and reports a new
+version (*Settings → Update check*, on by default); it installs only after you confirm.
+
+**Important:** the memory layout has changed (two app slots). Version 1.7.0 must
+therefore be installed **once** via USB/webflash – choose "do not erase" and your
+settings are kept. Later updates go through the menu.
+
 ## v1.6.0 – 2026-11-19
 
 ### Deutsch
